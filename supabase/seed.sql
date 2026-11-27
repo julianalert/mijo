@@ -1,0 +1,2 @@
+-- Données de développement local uniquement (`supabase db reset`).
+-- Le catalogue est créé par la migration *_seed_catalog.sql.
