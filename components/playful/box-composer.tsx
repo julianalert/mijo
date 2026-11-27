@@ -10,7 +10,7 @@ import { PALET_PHOTOS } from "@/lib/images";
 import { Moon } from "./moons";
 
 export function BoxComposer({ plans, sauces }: { plans: Plan[]; sauces: Sauce[] }) {
-  const box = useBoxComposer({ plans, sauces, source: "playful" });
+  const box = useBoxComposer({ plans, sauces });
   const preview = usePaletPreview(sauces);
   const { plan, counts, total, remaining } = box;
 

@@ -3,14 +3,9 @@
 Landing page MIJO : des sauces mijotées trois heures, surgelées en palets.
 Next.js (App Router) déployé sur Vercel, catalogue et commandes dans Supabase.
 
-| Route | Page |
-| ----- | ---- |
-| `/`   | Version playful, la base de travail |
-| `/v1` | Première version, plus sobre |
-
-Les deux pages reprennent à l’identique les maquettes HTML d’origine
-(`index.html` et `v1/index.html`). Le bouton « Hypothèses visibles » en bas à
-droite affiche ou masque les chiffres et allégations encore à valider.
+Une seule page, `/`, qui reprend à l’identique la maquette playful d’origine
+(`index.html`). Le bouton « Hypothèses visibles » en bas à droite affiche ou
+masque les chiffres et allégations encore à valider.
 
 ## Démarrer
 
@@ -18,6 +13,9 @@ droite affiche ou masque les chiffres et allégations encore à valider.
 npm install
 npm run dev
 ```
+
+Le site est alors sur [http://localhost:3000](http://localhost:3000)
+(`npm run dev -- -p 3001` pour un autre port).
 
 Le site tourne sans aucune variable d’environnement : il utilise alors le
 catalogue de secours (`lib/catalog/fallback.ts`) et le bouton « Commander »
@@ -30,26 +28,22 @@ Pour brancher Supabase, copier `.env.example` en `.env.local` et le remplir
 
 ```
 app/
-  (playful)/layout.tsx, page.tsx   layout racine et page de /
-  (v1)/layout.tsx, v1/page.tsx     layout racine et page de /v1
+  layout.tsx, page.tsx             layout racine et page d’accueil
+  not-found.tsx                    404
   actions/box.ts                   Server Action : enregistre une box composée
-  global-not-found.tsx             404 commune aux deux layouts
   fonts.ts                         Bricolage Grotesque (next/font)
 components/
-  playful/  v1/                    sections de chaque version
-  box/use-box-composer.ts          logique du composeur de box, partagée
+  playful/                         sections de la page
+  box/use-box-composer.ts          logique du composeur de box
   hyp.tsx  hyp-toggle.tsx          pastilles « hyp. » et bouton d’affichage
 lib/
   catalog/                         types, catalogue de secours, lecture Supabase en cache
   supabase/                        clients (public, serveur, navigateur, admin) et types
   images.ts                        photos, importées pour next/image
-styles/playful.css  styles/v1.css  CSS d’origine, une feuille par version
+styles/playful.css                 CSS d’origine
 assets/images/                     photos (plats, palets HD, scènes)
 supabase/                          config CLI et migrations
 ```
-
-Chaque version a son propre layout racine : leurs feuilles de style ne se
-mélangent jamais.
 
 ## Supabase
 
@@ -109,13 +103,12 @@ d’une heure, ou tout de suite avec un nouveau déploiement.
 4. Conseillé : placer les fonctions dans la même région que la base
    (Settings › Functions, `cdg1` pour Paris).
 
-## Différences avec les maquettes HTML
+## Différences avec la maquette HTML
 
-- Le second bandeau défilant (noms des sauces) de la version playful
-  s’affichait en pastille de 30 px : la règle `.y` des ✓ du comparatif
+- Le second bandeau défilant (noms des sauces) s’affichait en pastille de 30 px : la règle `.y` des ✓ du comparatif
   l’écrasait. Elle est maintenant limitée au tableau.
-- Les maquettes n’avaient pas de doctype (rendu en mode quirks). Le site est en
-  mode standard : quelques pixels d’écart dans la hauteur des tableaux.
+- La maquette n’avait pas de doctype (rendu en mode quirks). Le site est en
+  mode standard : quelques pixels d’écart dans la hauteur du tableau.
 - Images servies par `next/image` (formats modernes, tailles adaptées) au lieu
   d’être intégrées en base64 ; les photos de palets utilisent les versions HD.
 - « Commander » enregistre la box (statut `draft`) quand Supabase est branché et

@@ -92,7 +92,7 @@ create table public.orders (
   price_cents   integer not null check (price_cents >= 0),
   free_shipping boolean not null,
   status        public.order_status not null default 'draft',
-  source        text,  -- page d'origine : 'playful', 'v1'…
+  source        text,  -- origine de la commande, ex. 'site'
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now()
 );

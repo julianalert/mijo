@@ -3,13 +3,10 @@
 import { getCatalog } from "@/lib/catalog/get-catalog";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export type BoxSource = "playful" | "v1";
-
 export type BoxSubmission = {
   planId: string;
   /** Quantité de palets par id de sauce. */
   items: Record<string, number>;
-  source: BoxSource;
 };
 
 export type BoxSubmissionResult =
@@ -19,7 +16,8 @@ export type BoxSubmissionResult =
   | { status: "invalid"; message: string }
   | { status: "error" };
 
-const SOURCES: readonly BoxSource[] = ["playful", "v1"];
+/** Valeur de orders.source pour les box commandées sur le site. */
+const ORDER_SOURCE = "site";
 
 /**
  * Enregistre une box composée (statut "draft"). Le paiement n'est pas encore
@@ -36,8 +34,6 @@ export async function submitBox(
       ? plans.find((p) => p.id === input.planId)
       : undefined;
   if (!plan) return { status: "invalid", message: "Cette box n’existe pas." };
-
-  const source = SOURCES.includes(input.source) ? input.source : "playful";
 
   if (typeof input.items !== "object" || input.items === null) {
     return { status: "invalid", message: "Composition de box invalide." };
@@ -70,7 +66,7 @@ export async function submitBox(
   const { data: orderId, error } = await supabase.rpc("create_draft_order", {
     p_plan_id: plan.id,
     p_items: items,
-    p_source: source,
+    p_source: ORDER_SOURCE,
   });
   if (error || !orderId) {
     console.error("create_draft_order a échoué", error);

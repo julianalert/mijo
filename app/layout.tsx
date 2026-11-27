@@ -1,20 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { bricolage } from "../fonts";
-import "@/styles/v1.css";
+import { bricolage } from "./fonts";
+import "@/styles/playful.css";
 
 export const metadata: Metadata = {
-  title: "MIJO, le site",
+  title: "MIJO, version playful",
   description:
-    "Une sauce qui a mijoté trois heures chez nous, prête chez toi le temps que les pâtes cuisent.",
+    "Des sauces mijotées trois heures, surgelées en palets. Chez toi, prêtes en 10 minutes.",
 };
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#F4EEE3",
+  themeColor: "#2A211B",
 };
 
-// Layout racine de la v1 (version sobre), servie sur /v1.
-export default function V1Layout({
+export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (

@@ -9,8 +9,7 @@ import { Beyond, Comparison, Sauces } from "@/components/playful/offer";
 import { BluePhoto, Click, Cold, How } from "@/components/playful/story";
 import { getCatalog } from "@/lib/catalog/get-catalog";
 
-// Version playful (base de travail), servie sur /.
-export default async function PlayfulPage() {
+export default async function HomePage() {
   const { sauces, plans } = await getCatalog();
 
   return (

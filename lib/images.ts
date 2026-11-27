@@ -17,10 +17,6 @@ import paletTomate from "@/assets/images/palets/tomate.jpg";
 import dinerSemaine from "@/assets/images/scenes/diner-semaine.jpg";
 import paletsMotif from "@/assets/images/scenes/palets-motif.jpg";
 
-import v1PaletsMotif from "@/assets/images/v1/palets-motif.jpg";
-import v1PestoOcre from "@/assets/images/v1/pesto-ocre.jpg";
-import v1PestoPistache from "@/assets/images/v1/pesto-pistache.jpg";
-
 export type Photo = { src: StaticImageData; alt: string };
 
 /** Le plat cuisiné, par sauce (clé = id de la sauce). */
@@ -60,28 +56,5 @@ export const SCENES = {
   dinerSemaine: {
     src: dinerSemaine,
     alt: "Dîner de semaine : spaghetti à la tomate rôtie et riz au poulet nappé de sauce aux poivrons",
-  },
-} satisfies Record<string, Photo>;
-
-export const V1_PHOTOS = {
-  paletsMotif: {
-    src: v1PaletsMotif,
-    alt: "Demi-lunes surgelées de sauce tomate et de pesto alignées en motif",
-  },
-  pestoOcre: {
-    src: v1PestoOcre,
-    alt: "Deux demi-lunes de pesto surgelé, posées sur un fond ocre",
-  },
-  pestoPistache: {
-    src: v1PestoPistache,
-    alt: "Fusilli au pesto de pistache, pistaches concassées, zeste et quartier de citron",
-  },
-  bolognaise: {
-    src: platBolo,
-    alt: "Assiette de tagliatelles à la bolognaise, parmesan râpé, verre de vin rouge en arrière-plan",
-  },
-  dinerSemaine: {
-    src: dinerSemaine,
-    alt: "Table de dîner en semaine : spaghetti à la tomate rôtie, riz au poulet nappé de sauce aux poivrons, pain, verres d’eau",
   },
 } satisfies Record<string, Photo>;

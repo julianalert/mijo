@@ -1,5 +1,5 @@
 /**
- * Grille de palets ouverts, en fond de la section finale des deux versions.
+ * Grille de palets ouverts, en fond de la section finale.
  * Les couleurs sont appliquées en boucle, cellule par cellule.
  */
 export function MoonField({ colors }: { colors: string[] }) {

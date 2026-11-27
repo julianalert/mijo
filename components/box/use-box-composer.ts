@@ -1,11 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import {
-  submitBox,
-  type BoxSource,
-  type BoxSubmissionResult,
-} from "@/app/actions/box";
+import { submitBox, type BoxSubmissionResult } from "@/app/actions/box";
 import type { Plan, Sauce } from "@/lib/catalog/types";
 
 type Counts = Record<string, number>;
@@ -32,18 +28,13 @@ function noticeFor(result: BoxSubmissionResult): string {
   }
 }
 
-/**
- * État du composeur de box, partagé par les deux versions du site :
- * box choisie, palets par sauce, et envoi de la commande.
- */
+/** État du composeur de box : box choisie, palets par sauce, envoi de la commande. */
 export function useBoxComposer({
   plans,
   sauces,
-  source,
 }: {
   plans: Plan[];
   sauces: Sauce[];
-  source: BoxSource;
 }) {
   const defaultPlan = plans.find((p) => p.badge) ?? plans[0];
   const [planId, setPlanId] = useState(defaultPlan.id);
@@ -76,7 +67,7 @@ export function useBoxComposer({
     if (remaining !== 0 || isPending) return;
     startTransition(async () => {
       try {
-        const result = await submitBox({ planId: plan.id, items: counts, source });
+        const result = await submitBox({ planId: plan.id, items: counts });
         setNotice(noticeFor(result));
       } catch {
         setNotice(noticeFor({ status: "error" }));
