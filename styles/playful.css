@@ -1,5 +1,6 @@
 /* MIJO. Port fidèle de la maquette playful (index.html d’origine).
-   Seuls changements : logo et police (next/font) en fichiers, et les pastilles
+   Seuls changements : logo et police (next/font) en fichiers, marge du body
+   remise à zéro (8 px par défaut du navigateur), et les pastilles
    ✓ / ✕ du comparatif scopées à .tbl (elles écrasaient le bandeau .marquee.y). */
 
 /* Layout : DTC joueur. Une seule famille (Bricolage), condensée et en capitales pour crier, normale pour parler. Contours encre épais, ombres pleines, stickers de travers, demi-lunes partout. Le bleu n'apparaît que dans la photo des palets. */
@@ -16,7 +17,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
 img{max-width:100%;height:auto;display:block}
 p{margin:0}
